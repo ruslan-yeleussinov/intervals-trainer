@@ -1,7 +1,7 @@
 console.log("// STARTING POINT\n\n");
 
 // INTERVALS
-const intervalsArr = ["ЧИСТУЮ ПРИМУ", "МАЛУЮ СЕКУНДУ", "БОЛЬШУЮ СЕКУНДУ", "УВЕЛИЧЕННУЮ СЕКУНДУ", "МАЛУЮ ТЕРЦИЮ", "БОЛЬШУЮ ТЕРЦИЮ", "ЧИСТУЮ КВАРТУ", "УВЕЛИЧЕННУЮ КВАРТУ", "УМЕНЬШЁННУЮ КВИНТУ", "ЧИСТУЮ КВИНТУ", "МАЛУЮ СЕКСТУ", "БОЛЬШУЮ СЕКСТУ", "УМЕНЬШЁННУЮ СЕПТИМУ", "МАЛУЮ СЕПТИМУ", "БОЛЬШУЮ СЕПТИМУ", "ЧИСТУЮ ОКТАВУ"];
+const intervalsArr = ["ЧИСТУЮ ПРИМУ", "МАЛУЮ СЕКУНДУ", "БОЛЬШУЮ СЕКУНДУ", "УВЕЛИЧЕННУЮ СЕКУНДУ", "МАЛУЮ ТЕРЦИЮ", "БОЛЬШУЮ ТЕРЦИЮ", "УМЕНЬШЁННУЮ КВАРТУ", "ЧИСТУЮ КВАРТУ", "УВЕЛИЧЕННУЮ КВАРТУ", "УМЕНЬШЁННУЮ КВИНТУ", "ЧИСТУЮ КВИНТУ", "УВЕЛИЧЕННУЮ КВИНТУ", "МАЛУЮ СЕКСТУ", "БОЛЬШУЮ СЕКСТУ", "УМЕНЬШЁННУЮ СЕПТИМУ", "МАЛУЮ СЕПТИМУ", "БОЛЬШУЮ СЕПТИМУ", "ЧИСТУЮ ОКТАВУ"];
 
 // get selected notes from local storage
 const storedIntervals = localStorage.getItem("selectedIntervals");
@@ -15,7 +15,7 @@ console.log("random interval:", randomInterval);
 const selectedIndexes = selectedIntervalsArr.map(interval => intervalsArr.indexOf(interval));
 
 // SHORT INTERVALS
-const intervalsArrShort = ["ч1", "м2", "б2", "ув2", "м3", "б3", "ч4", "ув4", "ум5", "ч5", "м6", "б6", "ум7", "м7", "б7", "ч8"];
+const intervalsArrShort = ["ч1", "м2", "б2", "ув2", "м3", "б3", "ум4", "ч4", "ув4", "ум5", "ч5", "ув5", "м6", "б6", "ум7", "м7", "б7", "ч8"];
 // find selected short intervals
 const selectedShortIntervals = selectedIndexes.map(index => intervalsArrShort[index]);
 // random short interval
@@ -35,9 +35,6 @@ const randomDirection = selectedDirectionsArr[randomDirectionIndex];
 console.log("random direction:", randomDirection);
 // root is defined if the direction is "вверх" (rootIsDefined) and top is defined if the direction is "вниз" (!rootIsDefined)
 const rootIsDefined = randomDirection === "вверх" ? true : false;
-
-// NOTES
-const notesArr = ["ДО♭", "ДО", "ДО♯", "РЕ♭", "РЕ", "РЕ♯", "МИ♭", "МИ", "ФА♭", "МИ♯", "ФА", "ФА♯", "СОЛЬ♭", "СОЛЬ", "СОЛЬ♯", "ЛЯ♭", "ЛЯ", "ЛЯ♯", "СИ♭", "СИ", "СИ♯"];
 
 // get selected notes from local storage
 const storedNotes = localStorage.getItem("selectedNotes");
@@ -111,6 +108,15 @@ function blinkNotesAndAccidentals() {
           button.classList.remove('blinking');
       }, { once: true });
   });
+}
+
+// SHAKE TEXT
+
+// shake result text on repeated incorrect attempts
+function shakeTextOnIncorrectAttempts() {
+  result.classList.remove('shake');
+  void result.offsetWidth; // Forced reflow of styles
+  result.classList.add('shake');
 }
 
 // SELECT NOTE AND ACCIDENTAL
@@ -235,10 +241,12 @@ const semitonesObj = {
   "ув2": 3,
   "м3": 3,
   "б3": 4,
+  "ум4": 4,
   "ч4": 5,
   "ув4": 6,
   "ум5": 6,
   "ч5": 7,
+  "ув5": 8,
   "м6": 8,
   "б6": 9,
   "ум7": 9,
@@ -364,14 +372,21 @@ checkAnswerButton.addEventListener("click", () => {
     blinkNotesAndAccidentals();
     selectedNote = "?";
   } else if (selectedNote === finalNote) {
-    result.innerHTML = "ПРАВИЛЬНО!";
+    result.style.color = "#1aec67";
+    result.innerHTML = "Правильно!";
     console.log("\n// CHECK ANSWER\n\n");
     console.log("Selected note:", selectedNote);
     console.log("Final note:", finalNote);
     console.log("Result: Correct!");
     checkAnswerSound.play(); 
   } else if (selectedNote !== finalNote) {
-    result.innerHTML = "НЕПРАВИЛЬНО";
+    // Shake result text on repeated incorrect attempts
+    if (result.innerHTML === "Попробуй ещё раз") {
+      shakeTextOnIncorrectAttempts();
+    }
+
+    result.style.color = "white";
+    result.innerHTML = "Попробуй ещё раз";
     console.log("\n// CHECK ANSWER\n\n");
     console.log("Selected note:", selectedNote);
     console.log("Final note:", finalNote);
@@ -383,8 +398,9 @@ checkAnswerButton.addEventListener("click", () => {
 // NEXT TASK BUTTON
 const nextTaskButton = document.querySelector("#next-task-btn");
 nextTaskButton.addEventListener("click", () => {
-  if (workSpace.innerHTML === "?" || result.innerHTML === "") {
+  if (workSpace.innerHTML === "?" || result.innerHTML === "" || result.innerHTML === "Попробуй ещё раз") {
     blinkNotesAndAccidentals();
+    shakeTextOnIncorrectAttempts();
   } else {
     window.location.reload();
   }

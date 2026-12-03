@@ -155,9 +155,6 @@ body {
   align-items: center;
   justify-content: space-around;
   margin-top: 30px;
-  font-size: 1.5em;
-}
-#result {
   color: white;
   font-size: 2em;
   font-family: Arial, sans-serif;
@@ -191,6 +188,17 @@ body {
   50% {
       background-color: orangered;
   }
+}
+
+/* shake effect */
+.shake {
+  animation: shake 0.25s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
 }
 
 /* Responsive Design */

@@ -4,7 +4,7 @@ let selectedDirectionsArr = [];
 let selectedNotesArr = [];
 
 // Create allIntervalsArr as a container to select desired intervals
-const allIntervalsArr = [["ЧИСТУЮ ПРИМУ", "ЧИСТУЮ ОКТАВУ"], ["МАЛУЮ СЕКУНДУ", "БОЛЬШУЮ СЕКУНДУ"], ["МАЛУЮ ТЕРЦИЮ", "БОЛЬШУЮ ТЕРЦИЮ"], ["ЧИСТУЮ КВАРТУ", "ЧИСТУЮ КВИНТУ"], ["МАЛУЮ СЕКСТУ", "БОЛЬШУЮ СЕКСТУ"], ["МАЛУЮ СЕПТИМУ", "БОЛЬШУЮ СЕПТИМУ"], ["УВЕЛИЧЕННУЮ КВАРТУ", "УМЕНЬШЁННУЮ КВИНТУ"], ["УВЕЛИЧЕННУЮ СЕКУНДУ", "УМЕНЬШЁННУЮ СЕПТИМУ"], ["ЧИСТУЮ ПРИМУ", "МАЛУЮ СЕКУНДУ", "БОЛЬШУЮ СЕКУНДУ", "УВЕЛИЧЕННУЮ СЕКУНДУ", "МАЛУЮ ТЕРЦИЮ", "БОЛЬШУЮ ТЕРЦИЮ", "ЧИСТУЮ КВАРТУ", "УВЕЛИЧЕННУЮ КВАРТУ", "УМЕНЬШЁННУЮ КВИНТУ", "ЧИСТУЮ КВИНТУ", "МАЛУЮ СЕКСТУ", "БОЛЬШУЮ СЕКСТУ", "УМЕНЬШЁННУЮ СЕПТИМУ", "МАЛУЮ СЕПТИМУ", "БОЛЬШУЮ СЕПТИМУ", "ЧИСТУЮ ОКТАВУ"]];
+const allIntervalsArr = [["МАЛУЮ СЕКУНДУ", "БОЛЬШУЮ СЕКУНДУ"], ["МАЛУЮ ТЕРЦИЮ", "БОЛЬШУЮ ТЕРЦИЮ"], ["ЧИСТУЮ КВАРТУ", "ЧИСТУЮ КВИНТУ"], ["МАЛУЮ СЕКСТУ", "БОЛЬШУЮ СЕКСТУ"], ["МАЛУЮ СЕПТИМУ", "БОЛЬШУЮ СЕПТИМУ"], ["УВЕЛИЧЕННУЮ КВАРТУ", "УМЕНЬШЁННУЮ КВИНТУ"], ["УВЕЛИЧЕННУЮ СЕКУНДУ", "УМЕНЬШЁННУЮ СЕПТИМУ", "УМЕНЬШЁННУЮ КВАРТУ", "УВЕЛИЧЕННУЮ КВИНТУ"], ["ЧИСТУЮ ПРИМУ", "МАЛУЮ СЕКУНДУ", "БОЛЬШУЮ СЕКУНДУ", "УВЕЛИЧЕННУЮ СЕКУНДУ", "МАЛУЮ ТЕРЦИЮ", "БОЛЬШУЮ ТЕРЦИЮ", "УМЕНЬШЁННУЮ КВАРТУ", "ЧИСТУЮ КВАРТУ", "УВЕЛИЧЕННУЮ КВАРТУ", "УМЕНЬШЁННУЮ КВИНТУ", "ЧИСТУЮ КВИНТУ", "УВЕЛИЧЕННУЮ КВИНТУ", "МАЛУЮ СЕКСТУ", "БОЛЬШУЮ СЕКСТУ", "УМЕНЬШЁННУЮ СЕПТИМУ", "МАЛУЮ СЕПТИМУ", "БОЛЬШУЮ СЕПТИМУ", "ЧИСТУЮ ОКТАВУ"]];
 
 // INTERVALS BUTTONS
 const intervalsBtns = document.querySelector('#intervals-buttons');
@@ -60,8 +60,8 @@ allIntervalsBtn.addEventListener('click', () => {
   allIntervalsBtn.classList.toggle('selected');
 
   if (allIntervalsBtn.classList.contains('selected')) {
-    // Add intervals from the button with index 8 (i.e. all possible intervals) to the selectedIntervalsArr
-    const allIntervals = allIntervalsArr[8];
+    // Add intervals from the button with index 7 (i.e. all possible intervals) to the selectedIntervalsArr
+    const allIntervals = allIntervalsArr[7];
     selectedIntervalsArr.push(...allIntervals);
   } else {
     // Clear the selectedIntervalsArr
