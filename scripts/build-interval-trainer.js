@@ -82,6 +82,14 @@ if (rootIsDefined && randomNote === "ДО♭" && randomInterval === "УМЕНЬ�
   window.location.reload();
 } else if (rootIsDefined && randomNote === "СИ♯" && randomInterval === "УВЕЛИЧЕННУЮ СЕКУНДУ") {
   window.location.reload();
+} else if (rootIsDefined && randomNote === "ФА♭" && randomInterval === "УМЕНЬШЁННУЮ КВАРТУ") {
+  window.location.reload();
+} else if (!rootIsDefined && randomNote === "СИ♯" && randomInterval === "УМЕНЬШЁННУЮ КВАРТУ") {
+  window.location.reload();
+} else if (!rootIsDefined && randomNote === "ФА♭" && randomInterval === "УВЕЛИЧЕННУЮ КВИНТУ") {
+  window.location.reload();
+} else if (rootIsDefined && randomNote === "СИ♯" && randomInterval === "УВЕЛИЧЕННУЮ КВИНТУ") {
+  window.location.reload();
 }
 
 // BLINKING BUTTONS  
@@ -372,7 +380,6 @@ checkAnswerButton.addEventListener("click", () => {
     blinkNotesAndAccidentals();
     selectedNote = "?";
   } else if (selectedNote === finalNote) {
-    result.style.color = "#1aec67";
     result.innerHTML = "Правильно!";
     console.log("\n// CHECK ANSWER\n\n");
     console.log("Selected note:", selectedNote);
